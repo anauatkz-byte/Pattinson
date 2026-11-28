@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Роберт Паттинсон: фан-страница</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: фанатский постер, тихий нуар, без кричащих цветов
+   IDEA   контактный лист 35-мм плёнки: серебро, зерно, перфорация, кадры-годы
+   PICTURE огромное имя над бесконечно бегущей киноплёнкой с ролями по годам
+   COLOUR  графитово-серый фон, серебро, чернила; один острый красный акцент
+   TYPE    Oswald (конденсированный дисплей) + Manrope (текст), оба с кириллицей
+   LAYOUT  имя во всю ширину сверху, плёнка под ним, цифры в ряд; на телефоне всё стопкой */
+:root{color-scheme:light dark;
+--bg:light-dark(#a9a9a6,#1b1b1b);
+--bg2:light-dark(#bdbdba,#242424);
+--panel:light-dark(#2b2b2b,#2f2f2f);
+--ink:light-dark(#121212,#e9e9e6);
+--soft:light-dark(#333,#b5b5b1);
+--line:light-dark(#8a8a87,#3c3c3c);
+--silver:#dcdcd8;
+--film:#151515;
+--red:light-dark(#b0101f,#ff4a55)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.09;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+a{color:inherit}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,52px);font-weight:700}
+h3{font-size:22px;font-weight:600}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{max-width:62ch;color:var(--soft);margin:12px 0 0}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px)}
+.logo{font:700 22px Oswald,sans-serif;text-decoration:none;flex:none}
+.logo b{color:var(--red)}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:600;font-size:15px}
+.links a:hover,.links a:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+.hero{padding-bottom:0}
+.name{font:700 clamp(64px,15vw,210px)/.86 Oswald,Impact,sans-serif;letter-spacing:-.02em;text-transform:uppercase;margin:0}
+.name span{display:block;color:transparent;-webkit-text-stroke:2px var(--ink)}
+.herorow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end;margin-top:22px}
+.herorow p{margin:0;font-size:17px;max-width:56ch}
+.flash{display:inline-flex;gap:10px;align-items:center;background:var(--red);color:#fff;padding:8px 14px;border-radius:6px;font-weight:800;font-size:15px;margin-bottom:14px}
+.flash i{width:9px;height:9px;border-radius:50%;background:#fff;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.2}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.stats div{background:var(--bg2);padding:14px 16px}
+.stats b{display:block;font:700 clamp(30px,4vw,44px)/1 Oswald,sans-serif;white-space:nowrap}
+.stats small{font-size:13px;color:var(--soft)}
+.strip{margin-top:40px;background:var(--film);color:var(--silver);overflow:hidden;position:relative;border-block:2px solid #000}
+.track{display:flex;width:max-content;animation:roll 70s linear infinite}
+.strip:hover .track{animation-play-state:paused}
+@keyframes roll{to{transform:translateX(-50%)}}
+.frame{width:220px;flex:none;padding:26px 10px;position:relative}
+.frame::before,.frame::after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,transparent 0 9px,#6e6e6a 9px 21px,transparent 21px 27px);opacity:.75}
+.frame::before{top:6px}.frame::after{bottom:6px}
+.cell{height:150px;border-radius:4px;background:linear-gradient(160deg,#3a3a38,#111 70%);padding:14px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid #444;position:relative;overflow:hidden}
+.cell::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 10%,rgba(255,255,255,.14),transparent 55%)}
+.cell b{font:700 40px/1 Oswald,sans-serif;color:#f1f1ee}
+.cell span{font-size:14px;line-height:1.3}
+.cell em{font-style:normal;font-size:13px;color:#9b9b96}
+.frame.hot .cell{background:linear-gradient(160deg,#5a0c14,#140306 70%);border-color:#7a1a24}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 18px}
+.chip{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input[type=search]{font:16px Manrope,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);flex:1 1 220px;max-width:360px}
+.count{font-size:14px;color:var(--soft);margin-left:auto}
+.films{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.film{background:var(--panel);color:#ecece8;border-radius:12px;padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;transition:transform .25s;border:1px solid #444}
+.film:hover{transform:translateY(-4px)}
+.ftop{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.yr{font:700 44px/1 Oswald,sans-serif;color:#fff}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:#444;color:#ddd;white-space:nowrap}
+.tag.up{background:#b0101f;color:#fff}
+.film h3{color:#fff}
+.orig{font-size:13px;color:#a8a8a3;margin-top:-6px}
+.kv{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:2px 8px;font-size:15px}
+.kv dt{color:#a8a8a3}.kv dd{margin:0}
+.bs{border-top:1px dashed #555;padding-top:10px;font-size:14.5px;color:#d6d6d2}
+.bs b{display:block;font:600 13px Manrope,sans-serif;color:#ff8a92;margin-bottom:2px}
+.empty{padding:30px;text-align:center;color:var(--soft)}
+.cd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+.cdbox{background:var(--film);color:var(--silver);border-radius:12px;padding:20px}
+.cdbox h3{color:#fff}
+.digits{display:flex;gap:14px;margin-top:10px;flex-wrap:wrap}
+.digits div{font:700 40px/1 Oswald,sans-serif;color:#fff}
+.digits small{display:block;font:600 13px Manrope,sans-serif;color:#9b9b96;margin-top:4px}
+.alt{background:var(--bg2)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:-1px;border:1px solid #0006}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.mapbox{position:relative;background:#141414;border-radius:12px;overflow:hidden;min-height:520px;border:1px solid #000}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.mapbox svg:active{cursor:grabbing}
+.land{fill:#3d3d3a;stroke:#55554f;stroke-width:.6}
+.grat{fill:none;stroke:#ffffff10;stroke-width:1}
+.pin circle.r{stroke:#111;stroke-width:2;transition:r .2s}
+.pin text{font:800 12px Manrope,sans-serif;fill:#111;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pin{cursor:pointer}
+.pin.on circle.r{stroke:#fff;stroke-width:3}
+.pin .halo{fill:none;stroke:#fff;stroke-width:2;opacity:0}
+.pin.on .halo{animation:halo 1.6s ease-out infinite}
+@keyframes halo{0%{r:12;opacity:.8}100%{r:30;opacity:0}}
+.plabel{font:700 14px Manrope,sans-serif;fill:#fff;paint-order:stroke;stroke:#141414;stroke-width:4px;pointer-events:none}
+.mapnote{position:absolute;left:14px;top:12px;font-size:13px;color:#b8b8b3;background:#141414cc;padding:4px 10px;border-radius:6px;pointer-events:none}
+.zoombar{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
+.zb{min-width:44px;height:44px;border-radius:10px;border:1px solid #555;background:#222;color:#fff;font:700 20px Manrope,sans-serif;cursor:pointer}
+.zb.wide{font-size:14px;padding:0 12px}
+.zb:focus-visible{outline:3px solid var(--red)}
+.places{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:520px;overflow-y:auto;padding-right:4px}
+.places li button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;width:100%;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);cursor:pointer}
+.places li button:hover,.places li button:focus-visible{border-color:var(--ink)}
+.places li button[aria-current=true]{background:var(--panel);color:#ecece8;border-color:#000}
+.places .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 13px Manrope,sans-serif;color:#111;border:2px solid #111}
+.places b{display:block;font-size:16px;line-height:1.3}
+.places small{display:block;font-size:13px;color:var(--soft);margin:2px 0 4px}
+.places li button[aria-current=true] small{color:#b5b5b1}
+.places span.d{font-size:14.5px;line-height:1.45}
+.small{font-size:14px;color:var(--soft);max-width:80ch;margin:14px 0 0}
+@media(max-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr)}.mapbox{min-height:380px}.places{max-height:none}}
+
+.tl{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:18px 0;border-top:1px solid var(--line)}
+.tl .when{font:700 34px/1 Oswald,sans-serif}
+.tl .when small{display:block;font:600 14px Manrope,sans-serif;color:var(--soft);margin-top:6px}
+.tl h3{font-size:21px;margin-bottom:4px}
+.tl p{margin:0;color:var(--soft);max-width:70ch}
+.tl li.key .when{color:var(--red)}
+.memes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px;margin-top:26px}
+.meme figure{margin:0}
+.mimg{aspect-ratio:1/1;border-radius:10px;background:var(--film);color:#fff;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:18px;position:relative;overflow:hidden;transition:transform .3s}
+.meme:hover .mimg{transform:rotate(-1.5deg) scale(1.02)}
+.mimg::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#4a4a47,#0f0f0f 70%)}
+.mimg *{position:relative}
+.mimg .t{font:700 24px/1.05 Oswald,Impact,sans-serif;text-transform:uppercase;paint-order:stroke;-webkit-text-stroke:1px #000;text-shadow:0 2px 0 #000}
+.mimg .ico{font:700 86px/1 Oswald,sans-serif;color:#7a7a76}
+.mimg .art{flex:1;width:100%;display:grid;place-items:center;padding:6px 0}
+.mimg .art svg{width:100%;max-height:170px;overflow:visible}
+.steam path{animation:rise 2.4s ease-in-out infinite}.steam path:nth-child(2){animation-delay:.4s}.steam path:nth-child(3){animation-delay:.8s}
+@keyframes rise{0%{transform:translateY(6px);opacity:0}50%{opacity:.9}100%{transform:translateY(-6px);opacity:0}}
+.swing{transform-origin:96px 26px;animation:sw 2.6s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.tw{animation:tw 1.6s ease-in-out infinite}.tw2{animation:tw 1.6s .8s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+.vs{animation:tw 1.2s infinite}
+.rain{animation:rain .8s linear infinite}
+@keyframes rain{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+.drip{animation:tw 2s infinite}
+.glow{transform-origin:56px 70px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.15);opacity:.6}}
+.beam{transform-origin:100px 38px;animation:beam 3s ease-in-out infinite alternate}
+@keyframes beam{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+.wave{animation:rain 1.6s ease-in-out infinite alternate}
+.spark{animation:tw .9s infinite}
+.meme figcaption{padding:10px 2px 0;font-size:15px;color:var(--soft)}
+.meme figcaption b{color:var(--ink);display:block;font-size:16px}
+.rumors{margin-top:24px;display:grid;gap:12px}
+.rumor{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;align-items:start}
+.st{font:700 14px Manrope,sans-serif;padding:8px 10px;border-radius:8px;text-align:center;white-space:nowrap}
+.st.y{background:#1f1f1f;color:#fff}
+.st.n{background:var(--red);color:#fff}
+.st.q{background:transparent;border:2px dashed var(--ink)}
+.rumor h3{font-size:20px}
+.rumor p{margin:4px 0 0;color:var(--soft)}
+.news{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.nitem{background:var(--bg);padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.nitem time{font:600 14px Manrope,sans-serif;color:var(--red);white-space:nowrap}
+.nitem h3{font-size:21px}
+.nitem p{margin:0;color:var(--soft);font-size:15px}
+.nitem a{font-size:14px;font-weight:700;margin-top:auto}
+footer{background:var(--film);color:#b8b8b3;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px}
+footer .big{font:700 clamp(40px,7vw,80px)/.9 Oswald,sans-serif;color:#f1f1ee;text-transform:uppercase}
+footer p{margin:0 0 10px}
+@media(max-width:820px){.herorow{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr);gap:6px}.rumor{grid-template-columns:minmax(0,1fr);gap:10px}.st{justify-self:start}.count{margin-left:0;width:100%}.name span{-webkit-text-stroke:1.4px var(--ink)}.frame{width:180px}}
+@media(prefers-reduced-motion:reduce){.track,.flash i{animation:none}.film,.mimg{transition:none}.mimg .art *{animation:none!important}html{scroll-behavior:auto}.pin.on .halo{animation:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Разделы">
+  <div class="wrap">
+    <a class="logo" href="#top">R<b>.</b>P</a>
+    <div class="links">
+      <a href="#films">Фильмография</a>
+      <a href="#map">Карта</a>
+      <a href="#life">Личная жизнь</a>
+      <a href="#memes">Мемы</a>
+      <a href="#rumors">Слухи</a>
+      <a href="#news">Новости</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <h1 class="name">Роберт<span>Паттинсон</span></h1>
+    <div class="herorow">
+      <div>
+        <div class="flash"><i></i>16 ноября 2026: Роберт официально новый Джеймс Бонд</div>
+        <p>Вампир, волшебник, Бэтмен, а теперь и 007. Неофициальная фан-страница о британском актёре, который после «Сумерек» десять лет снимался у самых смелых авторов кино и вернулся в большие франшизы. Данные на 28 ноября 2026.</p>
+      </div>
+      <div class="stats" aria-label="Цифры">
+        <div><b id="nFilms">0</b><small>фильмов в списке</small></div>
+        <div><b>13.05.1986</b><small>родился в Лондоне</small></div>
+        <div><b>40</b><small>лет в 2026</small></div>
+        <div><b>3</b><small>иконы: Эдвард, Бэтмен, Бонд</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="strip" aria-hidden="true"><div class="track" id="track"></div></div>
+</header>
+
+<section class="band" id="films">
+  <div class="wrap">
+    <h2>Фильмография</h2>
+    <p class="lead">Каждый фильм: год, роль, режиссёр и история со съёмочной площадки. Фильтруйте по типу или ищите по названию, роли и режиссёру.</p>
+    <div class="tools" role="toolbar" aria-label="Фильтры">
+      <button class="chip" data-f="all" aria-pressed="true">Все</button>
+      <button class="chip" data-f="saga" aria-pressed="false">Франшизы</button>
+      <button class="chip" data-f="auteur" aria-pressed="false">Авторское кино</button>
+      <button class="chip" data-f="up" aria-pressed="false">Скоро</button>
+      <input type="search" id="q" placeholder="Поиск: Нолан, Бэтмен, 2019…" aria-label="Поиск по фильмам">
+      <span class="count" id="count"></span>
+    </div>
+    <div class="films" id="filmGrid"></div>
+    <div class="cd">
+      <div class="cdbox"><h3>До премьеры «Дюна: Часть третья»</h3><div class="digits" data-date="2026-12-18T00:00:00"></div></div>
+      <div class="cdbox"><h3>До премьеры «Бэтмен. Часть II»</h3><div class="digits" data-date="2028-02-18T00:00:00"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="map">
+  <div class="wrap">
+    <h2>Карта мест съёмок</h2>
+    <p class="lead">Где на самом деле снимали «Сумерки», «Маяк», «Бэтмена» и «Дюну». Выберите фильм, затем нажмите на место в списке, и карта приблизится к нему.</p>
+    <div class="tools" role="toolbar" aria-label="Фильм на карте" id="mapTabs">
+      <button class="chip" data-m="all" aria-pressed="true">Все фильмы</button>
+      <button class="chip" data-m="tw" aria-pressed="false"><i class="dot" style="background:#6fbf8a"></i>Сумерки</button>
+      <button class="chip" data-m="lh" aria-pressed="false"><i class="dot" style="background:#e8e6e0"></i>Маяк</button>
+      <button class="chip" data-m="bm" aria-pressed="false"><i class="dot" style="background:#ff4a55"></i>Бэтмен</button>
+      <button class="chip" data-m="du" aria-pressed="false"><i class="dot" style="background:#e0ac4a"></i>Дюна</button>
+    </div>
+    <div class="mapgrid">
+      <div class="mapbox">
+        <svg id="mapSvg" role="img" aria-label="Карта мира с местами съёмок"></svg>
+        <div class="mapnote" id="mapNote">Загружаю карту…</div>
+        <div class="zoombar"><button class="zb" id="zIn" aria-label="Приблизить">+</button><button class="zb" id="zOut" aria-label="Отдалить">−</button><button class="zb wide" id="zFit">Показать все</button></div>
+      </div>
+      <ol class="places" id="placeList"></ol>
+    </div>
+    <p class="small">Частные дома (например, дом Беллы и дом Калленов) можно смотреть только с улицы. Часть СМИ называет местом съёмок «Дюны 3» ещё и Вади-Рам в Иордании, но, по словам кинокомиссии Абу-Даби, пустынные сцены третьей части снимали только в Ливе, поэтому на карте его нет.</p>
+  </div>
+</section>
+
+<section class="band" id="life">
+  <div class="wrap">
+    <h2>Хронология личной жизни</h2>
+    <p class="lead">Только то, что Роберт и его близкие говорили публично или что подтверждали крупные издания.</p>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</section>
+
+<section class="band alt" id="memes">
+  <div class="wrap">
+    <h2>Мемы, которые мы заслужили</h2>
+    <p class="lead">Самые живучие шутки фандома. Без кадров из фильмов: только текст и любовь.</p>
+    <div class="memes" id="memeGrid"></div>
+  </div>
+</section>
+
+<section class="band" id="rumors">
+  <div class="wrap">
+    <h2>Слухи: что правда, а что нет</h2>
+    <p class="lead">Сплетни, которые ходили и ходят вокруг Роберта, с вердиктом по фактам.</p>
+    <div class="rumors" id="rumorList"></div>
+  </div>
+</section>
+
+<section class="band alt" id="news">
+  <div class="wrap">
+    <h2>Что о нём говорят сейчас</h2>
+    <p class="lead">Подборка главных новостей 2026 года, от свежих к ранним. Ссылки ведут на первоисточники.</p>
+    <div class="news" id="newsList"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <div class="big">Паттинсон.<br>Роберт Паттинсон.</div>
+    </div>
+    <div>
+      <p>Неофициальная фан-страница. Не связана с Робертом Паттинсоном, его представителями или студиями.</p>
+      <p>Фото и кадры из фильмов здесь не публикуются: права на них принадлежат студиям и фотографам. Официальные материалы ищите на страницах фильмов у дистрибьюторов.</p>
+      <p>Информация актуальна на 28 ноября 2026 года. Даты будущих релизов могут меняться.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="world.js"></script>
+<script>
+{
+const F=[
+{y:2004,t:"Ярмарка тщеславия",o:"Vanity Fair",r:"Ролли Кроули (взрослый)",d:"Мира Наир",c:"auteur",b:"Его сцены вырезали из прокатной версии, они сохранились только среди удалённых сцен на DVD. Дебют, который почти никто не видел."},
+{y:2005,t:"Гарри Поттер и Кубок огня",o:"Harry Potter and the Goblet of Fire",r:"Седрик Диггори",d:"Майк Ньюэлл",c:"saga",b:"Подводное испытание снимали в огромном резервуаре в студии Ливсден: актёры заранее учились нырять с аквалангом."},
+{y:2008,t:"Маленький пепел",o:"Little Ashes",r:"Сальвадор Дали",d:"Пол Моррисон",c:"auteur",b:"Первая большая драматическая роль: молодой Дали в истории о дружбе с Лоркой и Бунюэлем в Мадриде 1920-х."},
+{y:2008,t:"Как быть",o:"How to Be",r:"Арт",d:"Оливер Ирвинг",c:"auteur",b:"Малобюджетная британская комедия, в которой Роберт сам исполняет песни своего героя-музыканта."},
+{y:2008,t:"Сумерки",o:"Twilight",r:"Эдвард Каллен",d:"Кэтрин Хардвик",c:"saga",b:"Финальные пробы с Кристен Стюарт прошли дома у Хардвик, сцену поцелуя играли прямо на кровати режиссёра. Песни «Never Think» и «Let Me Sign» в саундтреке поёт сам Роберт."},
+{y:2009,t:"Сумерки. Сага. Новолуние",o:"New Moon",r:"Эдвард Каллен",d:"Крис Вайц",c:"saga",b:"Итальянскую Вольтерру в фильме играет тосканский городок Монтепульчано: на съёмки площади собрались тысячи фанатов."},
+{y:2010,t:"Помни меня",o:"Remember Me",r:"Тайлер Хокинс",d:"Аллен Коултер",c:"auteur",b:"Первый фильм, где Роберт стал ещё и исполнительным продюсером. Снимали в Нью-Йорке, папарацци дежурили у площадки сутками."},
+{y:2010,t:"Сумерки. Сага. Затмение",o:"Eclipse",r:"Эдвард Каллен",d:"Дэвид Слэйд",c:"saga",b:"Слэйд пришёл в сагу после вампирского хоррора «30 дней ночи» и сделал третью часть самой экшен-ориентированной."},
+{y:2011,t:"Воды слонам!",o:"Water for Elephants",r:"Якоб Янковски",d:"Фрэнсис Лоуренс",c:"auteur",b:"Главная партнёрша по кадру: слониха Тай, звезда многих голливудских фильмов. Действие разворачивается в бродячем цирке времён Великой депрессии."},
+{y:2011,t:"Сумерки. Сага. Рассвет: Часть 1",o:"Breaking Dawn, Part 1",r:"Эдвард Каллен",d:"Билл Кондон",c:"saga",b:"Обе части «Рассвета» снимали одним блоком, подряд, чтобы не собирать актёров дважды."},
+{y:2012,t:"Милый друг",o:"Bel Ami",r:"Жорж Дюруа",d:"Деклан Доннеллан, Ник Ормерод",c:"auteur",b:"Режиссёры фильма известны прежде всего как основатели театральной труппы Cheek by Jowl; это их кинодебют по Мопассану."},
+{y:2012,t:"Космополис",o:"Cosmopolis",r:"Эрик Пэкер",d:"Дэвид Кроненберг",c:"auteur",b:"Почти весь фильм происходит внутри лимузина, медленно ползущего через Манхэттен. Выход на экраны совпал с самым громким скандалом в его личной жизни."},
+{y:2012,t:"Сумерки. Сага. Рассвет: Часть 2",o:"Breaking Dawn, Part 2",r:"Эдвард Каллен",d:"Билл Кондон",c:"saga",b:"Последний выход Эдварда. После премьеры Роберт сознательно ушёл в небольшое авторское кино."},
+{y:2014,t:"Ровер",o:"The Rover",r:"Рей",d:"Дэвид Мишо",c:"auteur",b:"Снимали в выжженной глубинке Южной Австралии. Роберт играет простоватого парня с тягучим акцентом американского Юга и почти неузнаваем."},
+{y:2014,t:"Звёздная карта",o:"Maps to the Stars",r:"Джером Фонтана",d:"Дэвид Кроненберг",c:"auteur",b:"Шутка для своих: в «Космополисе» его возили в лимузине, а здесь он сам водитель лимузина."},
+{y:2015,t:"Королева пустыни",o:"Queen of the Desert",r:"Т. Э. Лоуренс",d:"Вернер Херцог",c:"auteur",b:"Небольшая роль легендарного Лоуренса Аравийского рядом с Николь Кидман, съёмки в пустынях Марокко и Иордании."},
+{y:2015,t:"Лайф",o:"Life",r:"Деннис Сток",d:"Антон Корбейн",c:"auteur",b:"Фотограф снимает фотографа: Корбейн сам знаменит портретами музыкантов, а герой Роберта сделал культовые снимки Джеймса Дина."},
+{y:2015,t:"Детство лидера",o:"The Childhood of a Leader",r:"Чарльз Маркер",d:"Брэди Корбет",c:"auteur",b:"Режиссёрский дебют Брэди Корбета: в Венеции его наградили за лучшую режиссуру в программе «Горизонты»."},
+{y:2016,t:"Затерянный город Z",o:"The Lost City of Z",r:"Генри Костин",d:"Джеймс Грей",c:"auteur",b:"Ради роли Роберт сильно похудел и отрастил густую бороду; экспедицию снимали в джунглях Колумбии."},
+{y:2017,t:"Хорошее время",o:"Good Time",r:"Конни Никас",d:"Джош и Бенни Сафди",c:"auteur",b:"Роберт сам написал братьям Сафди, увидев кадр из их фильма. Сцены на улицах Нью-Йорка снимали скрытыми камерами, и прохожие его не узнавали."},
+{y:2018,t:"Девица",o:"Damsel",r:"Сэмюэл Алабастер",d:"Дэвид и Нейтан Зеллнеры",c:"auteur",b:"Абсурдный вестерн, где у героя есть миниатюрная лошадь по кличке Баттерскотч и песня собственного исполнения."},
+{y:2018,t:"Высшее общество",o:"High Life",r:"Монте",d:"Клер Дени",c:"auteur",b:"Первый англоязычный фильм Клер Дени: почти всё действие заперто в тесных декорациях космического корабля."},
+{y:2019,t:"Король",o:"The King",r:"Дофин Людовик",d:"Дэвид Мишо",c:"auteur",b:"Карикатурный французский акцент своего злодея Роберт придумал сам, и он стал любимой частью фильма у зрителей."},
+{y:2019,t:"Маяк",o:"The Lighthouse",r:"Эфраим Уинслоу",d:"Роберт Эггерс",c:"auteur",b:"Чёрно-белая плёнка 35 мм, почти квадратный кадр и настоящие шторма Новой Шотландии. Партнёр по кадру: Уиллем Дефо."},
+{y:2020,t:"Дьявол всегда здесь",o:"The Devil All the Time",r:"Преподобный Престон Тигардин",d:"Антонио Кампос",c:"auteur",b:"Высокий тягучий южный акцент проповедника Роберт отрепетировал в одиночку и показал режиссёру только на площадке."},
+{y:2020,t:"Довод",o:"Tenet",r:"Нил",d:"Кристофер Нолан",c:"saga",b:"Шпионский блокбастер снимали в семи странах, от Эстонии до Индии. Первая встреча с Ноланом, позже он позовёт Роберта в «Одиссею»."},
+{y:2022,t:"Бэтмен",o:"The Batman",r:"Брюс Уэйн / Бэтмен",d:"Мэтт Ривз",c:"saga",b:"В сентябре 2020 съёмки остановили: у Роберта выявили COVID-19. Работу продолжили после его выздоровления."},
+{y:2023,t:"Мальчик и птица",o:"The Boy and the Heron",r:"Серая цапля (английский дубляж)",d:"Хаяо Миядзаки",c:"auteur",b:"Голосовая роль в английской версии оскароносного аниме: Роберт озвучивает лукавую и жутковатую цаплю."},
+{y:2025,t:"Микки 17",o:"Mickey 17",r:"Микки Барнс",d:"Пон Чжун Хо",c:"saga",b:"Роберт играет сразу две копии героя, Микки 17 и Микки 18, с разной походкой, голосом и характером."},
+{y:2025,t:"Умри, моя любовь",o:"Die My Love",r:"Джексон",d:"Линн Рэмси",c:"auteur",b:"Премьера прошла в конкурсе Каннского фестиваля 2025. Партнёрша: Дженнифер Лоуренс."},
+{y:2026,t:"Драма",o:"The Drama",r:"Чарли",d:"Кристофер Боргли",c:"auteur",b:"Чёрная комедия A24 с Зендеей собрала больше 100 млн долларов в мире за 19 дней. На промо звёзды катались по Парижу и Риму."},
+{y:2026,t:"Одиссея",o:"The Odyssey",r:"Антиной",d:"Кристофер Нолан",c:"saga",b:"Переводчица «Одиссеи» Эмили Уилсон разгромила фильм, но Роберта назвала единственным, кто на площадке явно получает удовольствие, и предложила снять спин-офф про его героя."},
+{y:2026,t:"Праймтайм",o:"Primetime",r:"Крис Хансен",d:"Лэнс Оппенхайм",c:"auteur",b:"Изначально Роберт только развивал проект как продюсер и не собирался в нём играть. Премьера прошла на Венецианском фестивале."},
+{y:2026,t:"Дюна: Часть третья",o:"Dune: Part Three",r:"Сцитале",d:"Дени Вильнёв",c:"up",b:"Роберт играет лицедея-оборотня. О съёмках в пустыне он шутил, что от жары у него не работала голова. Премьера: 18 декабря 2026."},
+{y:2028,t:"Бэтмен. Часть II",o:"The Batman Part II",r:"Брюс Уэйн / Бэтмен",d:"Мэтт Ривз",c:"up",b:"Съёмки ненадолго ставили на паузу, и Стивен Содерберг помог Ривзу; Роберт назвал это совершенно бескорыстным поступком. Премьера: 18 февраля 2028."},
+{y:0,t:"Бонд 26",o:"Bond 26",r:"Джеймс Бонд, агент 007",d:"Дени Вильнёв",c:"up",b:"Сценарий пишет Стивен Найт. Роберт назвал роль честью всей жизни. Дата выхода пока не объявлена."}
+];
+const L=[
+{w:"1986",s:"13 мая",h:"Родился в Лондоне",p:"Младший ребёнок в семье, вырос в районе Барнс с двумя старшими сёстрами, Викторией и Лиззи. Лиззи стала певицей."},
+{w:"Юность",s:"школьные годы",h:"Модель и любительский театр",p:"Подростком снимался как модель, затем пришёл в любительскую театральную труппу в Барнсе, где его заметил агент."},
+{w:"2005",s:"прорыв",h:"Седрик Диггори",p:"Роль в «Кубке огня» сделала его узнаваемым в Британии, а пресса впервые назвала его будущей звездой."},
+{w:"2008",s:"ноябрь",h:"Сумеречное безумие",p:"Выход «Сумерек» превратил его в объект массовой истерии: толпы фанатов, папарацци и споры Team Edward против Team Jacob."},
+{w:"2009–2013",s:"около 4 лет",h:"Роман с Кристен Стюарт",p:"Партнёры по саге стали самой обсуждаемой парой Голливуда. Летом 2012 года вскрылся роман Стюарт с режиссёром Рупертом Сандерсом, она публично извинилась. Пара сошлась снова, но весной 2013 года рассталась окончательно.",k:1},
+{w:"2014–2017",s:"помолвка в 2015",h:"FKA twigs",p:"Отношения с британской певицей FKA twigs. В 2015 году пара обручилась, в 2017 году расторгла помолвку."},
+{w:"2018",s:"начало отношений",h:"Суки Уотерхаус",p:"Роберт начал встречаться с британской актрисой, моделью и певицей Суки Уотерхаус. Пара долго не выставляла отношения напоказ.",k:1},
+{w:"2023",s:"конец года",h:"Помолвка",p:"Роберт и Суки обручились после пяти лет отношений."},
+{w:"2024",s:"март",h:"Рождение дочери",p:"У пары родилась дочь. Летом 2024 года Суки сказала British Vogue, что Роберт оказался отцом, о каком она могла только мечтать.",k:1},
+{w:"2026",s:"март",h:"Шутка, которая всех запутала",p:"На премьере «Драмы» в Лос-Анджелесе Роберт ответил на вопрос о кольце так двусмысленно, что интернет решил: они тайно поженились."},
+{w:"2026",s:"13 мая",h:"40 лет",p:"Юбилей пришёлся на самый плотный год в его карьере: четыре премьеры за двенадцать месяцев."},
+{w:"2026",s:"1 ноября",h:"Нет, ещё не женаты",p:"Суки сказала The Sunday Times, что тайной свадьбы не было, а когда она случится, то будет огромной: всё или ничего.",k:1}
+];
+const M=[
+{ico:"P",art:"<svg viewBox=\"0 0 200 150\"><rect x=\"20\" y=\"30\" width=\"160\" height=\"100\" rx=\"10\" fill=\"#d8d8d4\"/><rect x=\"20\" y=\"30\" width=\"160\" height=\"12\" rx=\"6\" fill=\"#efefec\"/><rect x=\"32\" y=\"46\" width=\"104\" height=\"74\" rx=\"6\" fill=\"#2a2a28\"/><rect x=\"34\" y=\"48\" width=\"100\" height=\"70\" rx=\"5\" fill=\"#4a3a1e\" opacity=\".55\"/><ellipse cx=\"84\" cy=\"102\" rx=\"36\" ry=\"8\" fill=\"#f2f2ef\"/><path d=\"M58 100c6-14 12 6 18-8s12 8 18-6 10 6 14-2\" stroke=\"#f3c64a\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M62 98c8-6 14 2 22-4s14 4 22-2\" stroke=\"#e0a92a\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"158\" cy=\"62\" r=\"7\" fill=\"#8a8a86\"/><rect x=\"148\" y=\"80\" width=\"20\" height=\"5\" rx=\"2\" fill=\"#8a8a86\"/><rect x=\"148\" y=\"92\" width=\"20\" height=\"5\" rx=\"2\" fill=\"#8a8a86\"/><rect x=\"148\" y=\"104\" width=\"20\" height=\"5\" rx=\"2\" fill=\"#b0101f\"/><g class=\"steam\" stroke=\"#fff\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" opacity=\".8\"><path d=\"M70 26c-6-8 6-12 0-20\"/><path d=\"M90 26c-6-8 6-12 0-20\"/><path d=\"M110 26c-6-8 6-12 0-20\"/></g><path class=\"spark\" d=\"M44 60l6 4-6 4 4-8z\" fill=\"#ffd34d\"/></svg>",top:"Паста",bot:"в микроволновке",h:"Кулинарное шоу GQ, 2020",p:"На карантине Роберт снял для GQ «рецепт» пасты-сэндвича с кукурузными хлопьями, приготовленной в микроволновке. Кухня пострадала, интернет был счастлив."},
+{ico:"S",art:"<svg viewBox=\"0 0 200 150\"><rect x=\"150\" y=\"0\" width=\"22\" height=\"150\" fill=\"#3b3b38\"/><rect x=\"156\" y=\"0\" width=\"5\" height=\"150\" fill=\"#4d4d4a\"/><path d=\"M0 26h160\" stroke=\"#3b3b38\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M10 26l-10-10M40 26l8-12M90 26l-6-14M130 26l10-12\" stroke=\"#3b3b38\" stroke-width=\"4\"/><g fill=\"#2e7d4f\"><circle cx=\"20\" cy=\"14\" r=\"12\"/><circle cx=\"60\" cy=\"10\" r=\"14\"/><circle cx=\"110\" cy=\"12\" r=\"13\"/><circle cx=\"170\" cy=\"14\" r=\"20\"/></g><g class=\"swing\"><path d=\"M96 28c0 18-4 30-14 40\" stroke=\"#8a5a34\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"80\" cy=\"84\" rx=\"18\" ry=\"22\" fill=\"#8a5a34\"/><circle cx=\"80\" cy=\"56\" r=\"15\" fill=\"#8a5a34\"/><ellipse cx=\"80\" cy=\"60\" rx=\"10\" ry=\"8\" fill=\"#e4c49c\"/><circle cx=\"75\" cy=\"53\" r=\"2.6\" fill=\"#111\"/><circle cx=\"85\" cy=\"53\" r=\"2.6\" fill=\"#111\"/><path d=\"M75 63q5 4 10 0\" stroke=\"#111\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"64\" cy=\"54\" r=\"5\" fill=\"#e4c49c\"/><circle cx=\"96\" cy=\"54\" r=\"5\" fill=\"#e4c49c\"/><path d=\"M64 96q-14 26 6 34\" stroke=\"#8a5a34\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M92 74l10-46\" stroke=\"#8a5a34\" stroke-width=\"6\" stroke-linecap=\"round\"/></g></svg>",top:"Держись крепче,",bot:"паучья обезьянка",h:"«Сумерки», 2008",p:"Фраза Эдварда перед прыжком по верхушкам деревьев стала вечной подписью к любым безумным поездкам и решениям."},
+{ico:"✦",art:"<svg viewBox=\"0 0 200 150\"><circle cx=\"160\" cy=\"34\" r=\"20\" fill=\"#ffd34d\"/><g stroke=\"#ffd34d\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M160 4v8M160 56v8M130 34h8M182 34h8M139 13l6 6M175 49l6 6M181 13l-6 6M145 49l-6 6\"/></g><path d=\"M20 140c10-40 30-70 60-84 18-8 34-6 44 2 8 6 6 16-4 18l-26 4c10 4 18 12 20 22l-14 38z\" fill=\"#e8e6e0\"/><path d=\"M80 56c18-8 34-6 44 2\" stroke=\"#fff\" stroke-width=\"3\" fill=\"none\"/><g class=\"tw\" fill=\"#fff\"><path d=\"M60 92l3 8 8 3-8 3-3 8-3-8-8-3 8-3z\"/><path d=\"M92 80l2 5 5 2-5 2-2 5-2-5-5-2 5-2z\"/><path d=\"M42 118l2 6 6 2-6 2-2 6-2-6-6-2 6-2z\"/><path d=\"M96 112l2 5 5 2-5 2-2 5-2-5-5-2 5-2z\"/></g><g class=\"tw2\" fill=\"#cfe8ff\"><circle cx=\"74\" cy=\"112\" r=\"2.5\"/><circle cx=\"104\" cy=\"96\" r=\"2\"/><circle cx=\"54\" cy=\"104\" r=\"2\"/><circle cx=\"84\" cy=\"70\" r=\"2.5\"/></g></svg>",top:"Я сверкаю",bot:"на солнце",h:"Вампир-блёстка",p:"Мерцающая кожа Эдварда стала главной шуткой всей саги. Роберт и сам подшучивал над ней в интервью."},
+{ico:"E",art:"<svg viewBox=\"0 0 200 150\"><g transform=\"translate(8 20)\"><path d=\"M18 0l22 6h12l22-6 18 20-14 14-8-6v82H22V28l-8 6L0 20z\" fill=\"#e8e6e0\"/><text x=\"46\" y=\"78\" text-anchor=\"middle\" font-family=\"Oswald,sans-serif\" font-weight=\"700\" font-size=\"40\" fill=\"#121212\">E</text><text x=\"46\" y=\"98\" text-anchor=\"middle\" font-family=\"Manrope,sans-serif\" font-weight=\"800\" font-size=\"10\" fill=\"#121212\">TEAM</text></g><g transform=\"translate(100 20)\"><path d=\"M18 0l22 6h12l22-6 18 20-14 14-8-6v82H22V28l-8 6L0 20z\" fill=\"#b0101f\"/><text x=\"46\" y=\"78\" text-anchor=\"middle\" font-family=\"Oswald,sans-serif\" font-weight=\"700\" font-size=\"40\" fill=\"#fff\">J</text><text x=\"46\" y=\"98\" text-anchor=\"middle\" font-family=\"Manrope,sans-serif\" font-weight=\"800\" font-size=\"10\" fill=\"#fff\">TEAM</text></g><text class=\"vs\" x=\"100\" y=\"20\" text-anchor=\"middle\" font-family=\"Oswald,sans-serif\" font-weight=\"700\" font-size=\"22\" fill=\"#ffd34d\">VS</text></svg>",top:"Team Edward",bot:"или Team Jacob?",h:"Великий раскол 2009–2012",p:"Футболки, плакаты и споры в комментариях. Этот выбор до сих пор работает как проверка, кто был подростком в те годы."},
+{ico:"B",art:"<svg viewBox=\"0 0 200 150\"><g stroke=\"#7d8a99\" stroke-width=\"2\" class=\"rain\"><path d=\"M20 0l-6 18M60 10l-6 18M110 0l-6 18M160 8l-6 18M186 30l-6 18M30 60l-6 18M176 90l-6 18M16 110l-6 18\"/></g><path d=\"M100 70c-20-26-56-30-80-14 14 4 20 12 18 22 10-6 22-4 28 6 6-8 16-10 24-6z\" fill=\"#1a1a1a\"/><path d=\"M100 70c20-26 56-30 80-14-14 4-20 12-18 22-10-6-22-4-28 6-6-8-16-10-24-6z\" fill=\"#1a1a1a\"/><ellipse cx=\"100\" cy=\"82\" rx=\"22\" ry=\"26\" fill=\"#262626\"/><path d=\"M84 60l-4-16 12 10M116 60l4-16-12 10\" fill=\"#262626\"/><ellipse cx=\"91\" cy=\"76\" rx=\"6\" ry=\"4\" fill=\"#e8e6e0\"/><ellipse cx=\"109\" cy=\"76\" rx=\"6\" ry=\"4\" fill=\"#e8e6e0\"/><circle cx=\"91\" cy=\"77\" r=\"2\" fill=\"#111\"/><circle cx=\"109\" cy=\"77\" r=\"2\" fill=\"#111\"/><path d=\"M83 72q8-5 15 0M102 72q7-5 15 0\" stroke=\"#000\" stroke-width=\"3\" fill=\"none\"/><path class=\"drip\" d=\"M89 81q-1 10 1 18M111 81q1 8-1 14\" stroke=\"#000\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M93 96q7-4 14 0\" stroke=\"#e8e6e0\" stroke-width=\"2\" fill=\"none\"/><path d=\"M70 120l60 0\" stroke=\"#444\" stroke-width=\"3\"/><text x=\"100\" y=\"140\" text-anchor=\"middle\" font-family=\"Manrope,sans-serif\" font-size=\"11\" font-weight=\"800\" fill=\"#9b9b96\">♪ something in the way</text></svg>",top:"Эмо",bot:"Бэтмен",h:"«Бэтмен», 2022",p:"Подведённые глаза Брюса Уэйна под «Something in the Way» Nirvana породили волну видео о самом депрессивном Бэтмене."},
+{ico:"C",art:"<svg viewBox=\"0 0 200 150\"><rect y=\"118\" width=\"200\" height=\"32\" fill=\"#2e3a2e\"/><path d=\"M118 118v-56a26 26 0 0 1 52 0v56z\" fill=\"#77776f\"/><path d=\"M118 118v-56a26 26 0 0 1 12-22v78z\" fill=\"#5e5e58\"/><text x=\"144\" y=\"78\" text-anchor=\"middle\" font-family=\"Oswald,sans-serif\" font-weight=\"700\" font-size=\"16\" fill=\"#2a2a28\">R.I.P.</text><text x=\"144\" y=\"98\" text-anchor=\"middle\" font-family=\"Oswald,sans-serif\" font-size=\"13\" fill=\"#2a2a28\">C. D.</text><g class=\"glow\"><circle cx=\"56\" cy=\"70\" r=\"40\" fill=\"#9fd4ff\" opacity=\".18\"/></g><path d=\"M36 44h40v10c0 16-8 26-20 28-12-2-20-12-20-28z\" fill=\"#b9c3cc\"/><path d=\"M36 50h-8c0 12 6 18 12 18M76 50h8c0 12-6 18-12 18\" stroke=\"#b9c3cc\" stroke-width=\"4\" fill=\"none\"/><rect x=\"52\" y=\"82\" width=\"8\" height=\"18\" fill=\"#9aa4ad\"/><rect x=\"40\" y=\"100\" width=\"32\" height=\"8\" rx=\"2\" fill=\"#9aa4ad\"/><path d=\"M42 50h10v20c-6-4-10-10-10-20z\" fill=\"#e6eef5\"/></svg>",top:"Убей",bot:"лишнего",h:"«Кубок огня», 2005",p:"Короткий приказ Волан-де-Морта над Седриком фанаты до сих пор вспоминают как первую травму поколения."},
+{ico:"L",art:"<svg viewBox=\"0 0 200 150\"><g class=\"beam\"><path d=\"M100 36L200 6v40z\" fill=\"#fff7c2\" opacity=\".45\"/></g><path d=\"M84 130l6-84h20l6 84z\" fill=\"#e8e6e0\"/><path d=\"M86 110h28l1 12H85zM88 78h24l1 12H87z\" fill=\"#b0101f\"/><rect x=\"86\" y=\"30\" width=\"28\" height=\"16\" fill=\"#2a2a28\"/><rect x=\"90\" y=\"32\" width=\"20\" height=\"12\" fill=\"#ffd34d\"/><path d=\"M84 30l16-12 16 12z\" fill=\"#b0101f\"/><path d=\"M0 128c20-10 30 6 50-4s30 6 50-4 30 6 50-4 30 6 50-4v34H0z\" fill=\"#3e4c5a\"/><path class=\"wave\" d=\"M0 138c20-8 30 4 50-4s30 4 50-4 30 4 50-4 30 4 50-4\" stroke=\"#cfd8e0\" stroke-width=\"3\" fill=\"none\"/><path d=\"M36 50q6-6 12 0 6-6 12 0\" stroke=\"#e8e6e0\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M150 70q5-5 10 0 5-5 10 0\" stroke=\"#e8e6e0\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/></svg>",top:"Маяк",bot:"и крики Дефо",h:"«Маяк», 2019",p:"Монолог Уиллема Дефо и лицо Роберта в ответ разошлись на сотни реакций для споров, которые пошли не туда."},
+{ico:"7",art:"<svg viewBox=\"0 0 200 150\"><path d=\"M40 46l40 20-40 20z\" fill=\"#121212\"/><path d=\"M120 46L80 66l40 20z\" fill=\"#121212\"/><rect x=\"72\" y=\"56\" width=\"16\" height=\"20\" rx=\"4\" fill=\"#2a2a28\"/><path d=\"M44 50l26 13\" stroke=\"#3a3a38\" stroke-width=\"3\"/><path d=\"M134 40h56l-28 34z\" fill=\"#cfe8ff\" opacity=\".55\" stroke=\"#e8e6e0\" stroke-width=\"2\"/><path d=\"M162 74v52\" stroke=\"#e8e6e0\" stroke-width=\"3\"/><path d=\"M146 128h32\" stroke=\"#e8e6e0\" stroke-width=\"4\" stroke-linecap=\"round\"/><path class=\"pick\" d=\"M150 30l24 28\" stroke=\"#8a8a86\" stroke-width=\"2\"/><circle class=\"pick\" cx=\"166\" cy=\"50\" r=\"5\" fill=\"#6b8e23\"/><circle cx=\"166\" cy=\"50\" r=\"1.6\" fill=\"#b0101f\"/><text x=\"80\" y=\"124\" text-anchor=\"middle\" font-family=\"Oswald,sans-serif\" font-weight=\"700\" font-size=\"34\" fill=\"#e8e6e0\">00<tspan fill=\"#ff4a55\">7</tspan></text></svg>",top:"Паттинсон.",bot:"Роберт Паттинсон.",h:"Ноябрь 2026",p:"После объявления новым Бондом бондовская формула представления «Бонд. Джеймс Бонд» стала главной шуткой недели."}
+];
+const R=[
+{s:"y",v:"Правда",h:"Новый Джеймс Бонд",p:"Слухи ходили больше года. 16 ноября 2026 года Amazon MGM официально объявила Роберта новым 007, режиссёр Дени Вильнёв."},
+{s:"n",v:"Опровергнуто",h:"Тайная свадьба с Суки Уотерхаус",p:"Анонимный источник рассказывал о новогодней церемонии на Карибах. Суки в интервью The Sunday Times сказала, что пара ещё не женаты."},
+{s:"q",v:"Не подтверждено",h:"Уход из «Бэтмена. Часть III»",p:"По данным TheWrap, затянувшиеся съёмки второй части позволили Роберту выйти из контракта на третий фильм. Официально студия это не комментировала."},
+{s:"q",v:"Не подтверждено",h:"Бондовский контракт на три фильма",p:"Puck и The Guardian писали, что другим кандидатам предлагали четыре фильма, а Роберт договорился о трёх и более высоком гонораре. Детали сделки официально не раскрыты."},
+{s:"q",v:"Пока нет",h:"Его Бэтмен войдёт в общую вселенную DC",p:"Джеймс Ганн говорил, что Бэтмен Паттинсона не будет частью новой DCU. Новые владельцы студии, по слухам, хотели бы это пересмотреть."},
+{s:"y",v:"Правда",h:"Измена Кристен Стюарт в 2012 году",p:"Роман Стюарт с режиссёром Рупертом Сандерсом подтвердился, она публично извинилась перед Робертом."},
+{s:"y",v:"Признал сам",h:"Выдумки в интервью",p:"Роберт не раз признавался, что сочинял истории для журналистов, например, что дружит с принцем Уильямом, просто чтобы не было скучно."},
+{s:"q",v:"Полуправда",h:"Он ненавидит «Сумерки»",p:"В ранних интервью он много иронизировал над сагой, но с годами стал говорить о ней с теплом и благодарностью."}
+];
+const N=[
+{d:"ноябрь 2026",h:"Мэтт Дэймон: Аффлек 20 минут восхищался Робертом",p:"Дэймон рассказал, что Бен Аффлек долго не мог успокоиться после роли Антиноя в «Одиссее».",src:"Entertainment Weekly через NewsNow",u:"https://www.newsnow.co.uk/h/Entertainment+&+Arts/Movies/Film+Stars/Robert+Pattinson"},
+{d:"18 ноября 2026",h:"Джефф Безос о кастинге 007",p:"Основатель Amazon описал отбор нового Бонда как плотный и закрытый процесс.",src:"E! News",u:"https://www.eonline.com/news/robert_pattinson"},
+{d:"17 ноября 2026",h:"Роберт вышел из контракта на третьего «Бэтмена»",p:"Источник TheWrap: долгие съёмки второй части освободили его от обязательства на финал трилогии.",src:"ComicBookMovie",u:"https://comicbookmovie.com/batman/the-batman/after-landing-james-bond-robert-pattinson-has-exited-his-deal-with-warner-bros-for-the-batman-part-iii-a231045"},
+{d:"16 ноября 2026",h:"Роберт Паттинсон стал новым Джеймсом Бондом",p:"Первый фильм эпохи после «Не время умирать» снимет Дени Вильнёв. В тизере Роберт в смокинге выходит из темноты под классическую тему.",src:"Rolling Stone",u:"https://www.rollingstone.com/tv-movies/tv-movie-news/robert-pattinson-cast-james-bond-1235658984/"},
+{d:"16 ноября 2026",h:"Amazon MGM подтвердила кастинг",p:"Студия и Вильнёв официально приветствовали нового 007.",src:"Deadline",u:"https://deadline.com/2026/11/robert-pattinson-james-bond-role-amazon-mgm-studios-1237225184/"},
+{d:"1 ноября 2026",h:"Суки Уотерхаус: свадьбы ещё не было",p:"Невеста Роберта развеяла слухи о тайной церемонии и пообещала большой праздник.",src:"Netflix Junkie",u:"https://www.netflixjunkie.com/hollywood-news-all-or-nothing-suki-waterhouse-addresses-robert-pattinson-marriage-rumors-with-wedding-update"},
+{d:"октябрь 2026",h:"«Бэтмен. Часть II» вернулся к съёмкам",p:"После короткой паузы производство возобновилось, Стивен Содерберг помогает Мэтту Ривзу закончить фильм.",src:"Outlook India",u:"https://www.outlookindia.com/art-entertainment/hollywood/the-batman-part-ii-resumes-filming-as-robert-pattinson-praises-steven-soderberghs-help"},
+{d:"сентябрь 2026",h:"«Праймтайм» называют лучшей ролью карьеры",p:"Критики хвалят Роберта в роли телеведущего Криса Хансена из шоу «Поймать хищника».",src:"The A.V. Club",u:"https://www.avclub.com/primetime-review-robert-pattinson-to-catch-a-predator-chris-hansen-lance-oppenheim"},
+{d:"июль 2026",h:"Сиквел «Бэтмена» перенесли на февраль 2028",p:"Новая дата: 18 февраля 2028 года. Вместе с переносом Ривз показал первые тестовые кадры Роберта в костюме.",src:"Variety",u:"https://au.variety.com/2026/film/news/the-batman-2-release-date-2028-first-footage-pattinson-38605/"},
+{d:"июль 2026",h:"Антиной в «Одиссее» покорил критиков",p:"Рецензенты называют его коварного жениха Пенелопы одной из лучших ролей фильма Нолана.",src:"AP через ABC News",u:"https://abcnews.com/Entertainment/wireStory/movie-review-christopher-nolans-odyssey-ancient-epic-reborn-134786384"},
+{d:"апрель 2026",h:"«Драма» собрала 100 млн долларов",p:"Фильм с Зендеей стал пятым в истории A24, перешагнувшим эту отметку.",src:"Screen Daily",u:"https://www.screendaily.com/news/the-drama-starring-zendaya-robert-pattinson-becomes-fifth-a24-film-to-cross-100m-global-box-office/5215906.article"},
+{d:"март 2026",h:"Первый взгляд на Сцитале в «Дюне 3»",p:"В трейлере третьей части Роберт неузнаваем в роли лицедея-оборотня.",src:"Nerdist",u:"https://nerdist.com/article/robert-pattinson-dune-part-three-first-look-image-confirms-villain-scytale-role"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tagName={saga:"Франшиза / блокбастер",auteur:"Авторское кино",up:"Скоро"};
+const yr=f=>f.y?f.y:"TBA";
+document.getElementById("nFilms").textContent=F.length;
+const strip=F.filter(f=>f.c!=="up"||f.y).map(f=>`<div class="frame${f.c==="up"?" hot":""}"><div class="cell"><b>${yr(f)}</b><span>${esc(f.r)}</span><em>${esc(f.t)}</em></div></div>`).join("");
+document.getElementById("track").innerHTML=strip+strip;
+const grid=document.getElementById("filmGrid"),cnt=document.getElementById("count"),q=document.getElementById("q");
+let cur="all";
+try{const s=localStorage.getItem("rp-filter");if(s)cur=s}catch(e){}
+const render=()=>{
+const term=q.value.trim().toLowerCase();
+const list=F.filter(f=>(cur==="all"||f.c===cur)&&(!term||[f.t,f.o,f.r,f.d,String(f.y)].join(" ").toLowerCase().includes(term)));
+cnt.textContent=`Показано: ${list.length} из ${F.length}`;
+grid.innerHTML=list.length?list.map(f=>`<article class="film"><div class="ftop"><span class="yr">${yr(f)}</span><span class="tag${f.c==="up"?" up":""}">${tagName[f.c]}</span></div><h3>${esc(f.t)}</h3><div class="orig">${esc(f.o)}</div><dl class="kv"><dt>Роль</dt><dd>${esc(f.r)}</dd><dt>Режиссёр</dt><dd>${esc(f.d)}</dd></dl><div class="bs"><b>Бэкстейдж</b>${esc(f.b)}</div></article>`).join(""):`<div class="empty">Ничего не нашлось. Попробуйте другое слово.</div>`;
+document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.f===cur)));
+};
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{cur=c.dataset.f;try{localStorage.setItem("rp-filter",cur)}catch(e){}render()}));
+q.addEventListener("input",render);
+render();
+document.getElementById("tl").innerHTML=L.map(x=>`<li${x.k?' class="key"':""}><div class="when">${esc(x.w)}<small>${esc(x.s)}</small></div><div><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p></div></li>`).join("");
+document.getElementById("memeGrid").innerHTML=M.map(m=>`<figure class="meme"><div class="mimg" aria-hidden="true"><div class="t">${esc(m.top)}</div><div class="art">${m.art}</div><div class="t">${esc(m.bot)}</div></div><figcaption><b>${esc(m.h)}</b>${esc(m.p)}</figcaption></figure>`).join("");
+document.getElementById("rumorList").innerHTML=R.map(r=>`<div class="rumor"><span class="st ${r.s}">${esc(r.v)}</span><div><h3>${esc(r.h)}</h3><p>${esc(r.p)}</p></div></div>`).join("");
+document.getElementById("newsList").innerHTML=N.map(n=>`<article class="nitem"><time>${esc(n.d)}</time><h3>${esc(n.h)}</h3><p>${esc(n.p)}</p><a href="${esc(n.u)}" target="_blank" rel="noopener">Источник: ${esc(n.src)} ↗</a></article>`).join("");
+
+const P=[
+{f:"tw",n:"Дом Беллы и Чарли Свон",c:"Сент-Хеленс, Орегон, США",la:45.8615,lo:-122.8070,d:"Белый дощатый дом на South 6th Street стал домом Свонов в Форксе. Частный дом."},
+{f:"tw",n:"Центр «Форкса»",c:"Сент-Хеленс, Орегон, США",la:45.8640,lo:-122.7990,d:"Книжный «Thunderbird & Whale», переулок, где Эдвард спасает Беллу, и ресторан «Bloated Toad» снимали в старом центре городка."},
+{f:"tw",n:"Школа Калама («Форкс Хай»)",c:"Калама, Вашингтон, США",la:46.0090,lo:-122.8440,d:"Фасад школы и парковка, где Эдвард останавливает фургон голыми руками."},
+{f:"tw",n:"Школа Мэдисон",c:"Портленд, Орегон, США",la:45.5460,lo:-122.5780,d:"Интерьеры «Форкс Хай»: коридоры, кафетерий и кабинет биологии, где Белла впервые видит Эдварда."},
+{f:"tw",n:"Hoke House, дом Калленов",c:"Портленд, Орегон, США",la:45.5360,lo:-122.7160,d:"Стеклянный дом в лесу Forest Park сыграл дом семьи Калленов. Частный дом."},
+{f:"tw",n:"Вернония",c:"Орегон, США",la:45.8590,lo:-123.1920,d:"Улицы и мост этого городка тоже изображают Форкс."},
+{f:"tw",n:"Парк Силвер-Фолс",c:"Орегон, США",la:44.8770,lo:-122.6520,d:"Лесные сцены с водопадами и мхом."},
+{f:"tw",n:"Монтепульчано («Новолуние»)",c:"Тоскана, Италия",la:43.0930,lo:11.7810,d:"Сыграл итальянскую Вольтерру: площадь, где Белла бежит к Эдварду сквозь толпу в красном."},
+{f:"tw",n:"Рио-де-Жанейро («Рассвет»)",c:"Бразилия",la:-22.9068,lo:-43.1729,d:"Медовый месяц Беллы и Эдварда начинается в Рио."},
+{f:"lh",n:"Мыс Форшу",c:"Ярмут, Новая Шотландия, Канада",la:43.8069,lo:-66.1583,d:"Ради фильма на вулканической скале построили настоящую башню маяка высотой около 21 м. Её ставили так, чтобы в кадр не попал современный маяк."},
+{f:"lh",n:"Ангар в аэропорту Ярмута",c:"Новая Шотландия, Канада",la:43.8269,lo:-66.0881,d:"Внутри ангара построили декорацию верхнего этажа маяка."},
+{f:"lh",n:"Павильоны в Галифаксе",c:"Новая Шотландия, Канада",la:44.6488,lo:-63.5752,d:"Остальные интерьеры, включая высокую лестницу внутри башни, снимали в двух промышленных помещениях."},
+{f:"bm",n:"Сент-Джорджес-холл",c:"Ливерпуль, Великобритания",la:53.4086,lo:-2.9800,d:"Главная локация фильма: мэрия Готэма, а южный фасад сыграл банк Готэма."},
+{f:"bm",n:"Роял Ливер Билдинг",c:"Ливерпуль, Великобритания",la:53.4058,lo:-2.9959,d:"Дублёра Бэтмена снимали на крыше у знаменитых часов."},
+{f:"bm",n:"Англиканский собор",c:"Ливерпуль, Великобритания",la:53.3975,lo:-2.9732,d:"Здесь сняли интерьер похорон мэра, хотя в фильме это выглядит как зал мэрии."},
+{f:"bm",n:"Некрополь",c:"Глазго, Шотландия",la:55.8622,lo:-4.2311,d:"Викторианское кладбище стало кладбищем Готэма: финальный разговор Бэтмена и Селины."},
+{f:"bm",n:"Студия Warner Bros. Ливсден",c:"Хартфордшир, Великобритания",la:51.6906,lo:-0.4180,d:"Павильоны со съёмками в помещениях. Здесь же когда-то снимали «Гарри Поттера»."},
+{f:"bm",n:"Чикаго",c:"Иллинойс, США",la:41.8789,lo:-87.6359,d:"Несколько натурных панорам Готэма, отсылка к трилогии Нолана."},
+{f:"bm",n:"Туннель в Биркенхеде («Бэтмен. Часть II»)",c:"Мерсисайд, Великобритания",la:53.3930,lo:-3.0150,d:"В мае 2026 года здесь снимали сцены сиквела с дублёром Бэтмена."},
+{f:"du",n:"Пустыня Лива",c:"Абу-Даби, ОАЭ",la:23.1300,lo:53.7700,d:"Арракис. Съёмки шли 31 день, в них участвовали больше 600 человек из ОАЭ."},
+{f:"du",n:"Студия Origo",c:"Будапешт, Венгрия",la:47.4700,lo:19.1200,d:"Сердце производства: все павильонные интерьеры, как и в первых двух частях."}
+];
+const MC={tw:"#6fbf8a",lh:"#e8e6e0",bm:"#ff4a55",du:"#e0ac4a"};
+const MN={tw:"Сумерки",lh:"Маяк",bm:"Бэтмен",du:"Дюна: Часть третья"};
+const note=document.getElementById("mapNote");
+try{
+if(!window.d3||!window.topojson||!window.WORLD)throw new Error("lib");
+const svg=d3.select("#mapSvg"),box=document.querySelector(".mapbox");
+const land=topojson.feature(WORLD,WORLD.objects.countries);
+const borders=topojson.mesh(WORLD,WORLD.objects.countries,(a,b)=>a!==b);
+const proj=d3.geoMercator(),path=d3.geoPath(proj);
+const gG=svg.append("path").attr("class","grat"),gL=svg.append("path").attr("class","land"),gB=svg.append("path").attr("fill","none").attr("stroke","#55554f").attr("stroke-width",.5),gP=svg.append("g"),gT=svg.append("g");
+const grat=d3.geoGraticule10();
+let film="all",sel=-1,W=0,H=0,view={k:150,c:[0,20]};
+const list=()=>P.map((p,i)=>({...p,i})).filter(p=>film==="all"||p.f===film);
+const numOf=new Map();
+const fitTarget=pts=>{
+let x0=d3.min(pts,p=>p.lo),x1=d3.max(pts,p=>p.lo),y0=d3.min(pts,p=>p.la),y1=d3.max(pts,p=>p.la);
+const cx=(x0+x1)/2,cy=(y0+y1)/2,minSpan=pts.length>1?4:2.4;
+if(x1-x0<minSpan){x0=cx-minSpan/2;x1=cx+minSpan/2}
+if(y1-y0<minSpan*.6){y0=cy-minSpan*.3;y1=cy+minSpan*.3}
+const bb={type:"Feature",geometry:{type:"MultiPoint",coordinates:[[x0,y0],[x1,y1],[x0,y1],[x1,y0]]}};
+const pad=Math.min(70,W*.1);
+const t=d3.geoMercator().fitExtent([[pad,pad],[W-pad,H-pad-40]],bb);
+const c=t.invert([W/2,H/2]);
+return{k:Math.min(t.scale(),60000),c};
+};
+const apply=v=>{proj.scale(v.k).center(v.c).translate([W/2,H/2]);view=v;draw()};
+const draw=()=>{
+gG.attr("d",path(grat));gL.attr("d",path(land));gB.attr("d",path(borders));
+const L=list();
+const pins=gP.selectAll("g.pin").data(L,d=>d.i);
+const en=pins.enter().append("g").attr("class","pin").on("click",(e,d)=>pick(d.i));
+en.append("circle").attr("class","halo").attr("r",12);
+en.append("circle").attr("class","r").attr("r",12);
+en.append("text");
+pins.exit().remove();
+gP.selectAll("g.pin").each(function(d){
+const [x,y]=proj([d.lo,d.la]);const g=d3.select(this);
+g.attr("transform",`translate(${x},${y})`).classed("on",d.i===sel);
+g.select("circle.r").attr("fill",MC[d.f]);
+g.select("text").text(numOf.get(d.i));
+});
+gP.selectAll("g.pin").filter(d=>d.i===sel).raise();
+gT.selectAll("*").remove();
+if(sel>=0){const d=P[sel];const [x,y]=proj([d.lo,d.la]);const right=x<W-220;
+gT.append("text").attr("class","plabel").attr("x",right?x+20:x-20).attr("y",y+5).attr("text-anchor",right?"start":"end").text(d.n.length>34?d.n.slice(0,32)+"…":d.n)}
+};
+let anim=null;
+const flyTo=t=>{
+if(anim)anim.stop();
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduce){apply(t);return}
+const s={k:view.k,c:[...view.c]};
+const ik=d3.interpolateNumber(Math.log(s.k),Math.log(t.k)),ic=d3.interpolate(s.c,t.c);
+anim=d3.timer(el=>{const u=Math.min(1,el/750),e=d3.easeCubicInOut(u);apply({k:Math.exp(ik(e)),c:ic(e)});if(u>=1){anim.stop();anim=null}});
+};
+const renderList=()=>{
+const L=list();numOf.clear();L.forEach((p,j)=>numOf.set(p.i,j+1));
+document.getElementById("placeList").innerHTML=L.map(p=>`<li><button data-i="${p.i}" aria-current="${p.i===sel}"><span class="n" style="background:${MC[p.f]}">${numOf.get(p.i)}</span><span><b>${esc(p.n)}</b><small>${esc(p.c)} · ${esc(MN[p.f])}</small><span class="d">${esc(p.d)}</span></span></button></li>`).join("");
+document.querySelectorAll("#placeList button").forEach(b=>b.addEventListener("click",()=>pick(+b.dataset.i)));
+};
+const fitFilm=()=>flyTo(fitTarget(list()));
+const pick=i=>{sel=i;renderList();const p=P[i];flyTo(fitTarget([p]));note.textContent=`${p.n} · ${p.c}`;
+const btn=document.querySelector(`#placeList button[data-i="${i}"]`);if(btn&&matchMedia("(min-width:901px)").matches)btn.scrollIntoView({block:"nearest",behavior:"smooth"});else box.scrollIntoView({block:"start",behavior:"smooth"})};
+const setFilm=f=>{film=f;sel=-1;document.querySelectorAll("#mapTabs .chip").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.m===f)));renderList();
+gP.selectAll("*").remove();note.textContent=f==="all"?"Все места съёмок":`${MN[f]}: ${list().length} мест`;fitFilm()};
+document.querySelectorAll("#mapTabs .chip").forEach(c=>c.addEventListener("click",()=>setFilm(c.dataset.m)));
+document.getElementById("zIn").addEventListener("click",()=>flyTo({k:view.k*1.8,c:view.c}));
+document.getElementById("zOut").addEventListener("click",()=>flyTo({k:Math.max(60,view.k/1.8),c:view.c}));
+document.getElementById("zFit").addEventListener("click",()=>{sel=-1;renderList();note.textContent="Все места выбранного фильма";fitFilm()});
+let drag=null;
+svg.on("pointerdown",e=>{if(e.target.closest&&e.target.closest(".pin"))return;drag={x:e.clientX,y:e.clientY,c:proj.invert([W/2,H/2])};svg.node().setPointerCapture(e.pointerId)})
+.on("pointermove",e=>{if(!drag)return;const p=proj.invert([W/2-(e.clientX-drag.x),H/2-(e.clientY-drag.y)]);if(p&&isFinite(p[0])){proj.center(drag.c);const q=proj.invert([W/2-(e.clientX-drag.x),H/2-(e.clientY-drag.y)]);apply({k:view.k,c:[Math.max(-180,Math.min(180,q[0])),Math.max(-75,Math.min(80,q[1]))]})}})
+.on("pointerup pointercancel",()=>{drag=null});
+const size=()=>{W=box.clientWidth;H=box.clientHeight;svg.attr("viewBox",`0 0 ${W} ${H}`);};
+const ro=new ResizeObserver(()=>{const first=!W;size();if(first){renderList();apply(fitTarget(list()));note.textContent="Все места съёмок"}else apply(view)});
+ro.observe(box);
+}catch(err){note.textContent="Карту не удалось загрузить. Список мест ниже работает.";
+document.getElementById("placeList").innerHTML=P.map((p,j)=>`<li><button><span class="n" style="background:${MC[p.f]}">${j+1}</span><span><b>${esc(p.n)}</b><small>${esc(p.c)} · ${esc(MN[p.f])}</small><span class="d">${esc(p.d)}</span></span></button></li>`).join("")}
+const boxes=[...document.querySelectorAll(".digits")];
+const tick=()=>{const now=Date.now();boxes.forEach(b=>{let ms=new Date(b.dataset.date).getTime()-now;if(ms<=0){b.innerHTML='<div>Уже в кино!</div>';return}const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);b.innerHTML=[[d,"дней"],[h,"часов"],[m,"минут"],[s,"секунд"]].map(([v,l])=>`<div>${String(v).padStart(2,"0")}<small>${l}</small></div>`).join("")})};
+tick();setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
